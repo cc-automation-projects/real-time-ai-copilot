@@ -2,8 +2,12 @@
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-green.svg)](https://fastapi.tiangolo.com/)
-[![License](https://img.shields.io/badge/License-Internal%20Enterprise-gray.svg)]()
-[![Compliance](https://img.shields.io/badge/Compliance-152--FZ%20Ready-brightgreen.svg)]()
+[![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Qdrant](https://img.shields.io/badge/Qdrant-5C3FF3?logo=qdrant&logoColor=white)](https://qdrant.tech/)
+[![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://docker.com/)
+[![WebSocket](https://img.shields.io/badge/WebSocket-010101?logo=socket.io&logoColor=white)]()
 
 **Enterprise-система интеллектуальной поддержки операторов в реальном времени.** 
 Превращает пассивные звонки в управляемые диалоги, предоставляя оператору контекстно-зависимые подсказки, скрипты и регламенты с задержкой < 1 секунды, без сохранения аудио на диск.

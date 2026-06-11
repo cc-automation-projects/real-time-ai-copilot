@@ -156,53 +156,53 @@ sequenceDiagram
 ### 📋 Общее описание и стратегия
 | Документ | Описание |
 | :--- | :--- |
-| 📄 **[specification.md](specification.md)** | Полное Техническое Задание: бизнес-цели, KPI, функциональные/нефункциональные требования, стек. |
-| 🗺️ **[phases.md](phases.md)** | Высокоуровневая дорожная карта (Roadmap) реализации проекта из 6 этапов. |
-| 🔍 **[review.md](review.md)** | **Architecture Review:** Аудит кода, список улучшений для Enterprise-уровня (DI, ONNX, Партиционирование БД, Event-Driven). |
+| 📄 **[specification.md](docs/specification.md)** | Полное Техническое Задание: бизнес-цели, KPI, функциональные/нефункциональные требования, стек. |
+| 🗺️ **[phases.md](docs/phases.md)** | Высокоуровневая дорожная карта (Roadmap) реализации проекта из 6 этапов. |
+| 🔍 **[review.md](docs/review.md)** | **Architecture Review:** Аудит кода, список улучшений для Enterprise-уровня (DI, ONNX, Партиционирование БД, Event-Driven). |
 
 ### 🏗️ Этап 1: Фундамент и Инфраструктура
 | Документ | Описание |
 | :--- | :--- |
-| 📦 **[phase_1/step_1.md](phase_1/phase_1_step_1.md)** | Инициализация, Clean Architecture, конфигурация (Pydantic), контекстное логирование. |
-| 💾 **[phase_1/step_2.md](phase_1/phase_1_step_2.md)** | **In-Memory Audio Pipeline:** Ring Buffer, защита от OOM, строгое соблюдение 152-ФЗ. |
-| 🔄 **[phase_1/step_3.md](phase_1/phase_1_step_3.md)** | Session State Management: асинхронное управление состоянием в Redis со sliding window. |
-| 📞 **[phase_1/step_4.md](phase_1/phase_1_step_4.md)** | Интеграция с АТС: Webhook-адаптер, маппинг `call_id`, нормализация данных. |
-| 📊 **[phase_1/step_5.md](phase_1/phase_1_step_5.md)** | Observability: Prometheus метрики, декораторы задержек, health checks. |
+| 📦 **[phase_1/step_1.md](docs/phase_1/phase_1_step_1.md)** | Инициализация, Clean Architecture, конфигурация (Pydantic), контекстное логирование. |
+| 💾 **[phase_1/step_2.md](docs/phase_1/phase_1_step_2.md)** | **In-Memory Audio Pipeline:** Ring Buffer, защита от OOM, строгое соблюдение 152-ФЗ. |
+| 🔄 **[phase_1/step_3.md](docs/phase_1/phase_1_step_3.md)** | Session State Management: асинхронное управление состоянием в Redis со sliding window. |
+| 📞 **[phase_1/step_4.md](docs/phase_1/phase_1_step_4.md)** | Интеграция с АТС: Webhook-адаптер, маппинг `call_id`, нормализация данных. |
+| 📊 **[phase_1/step_5.md](docs/phase_1/phase_1_step_5.md)** | Observability: Prometheus метрики, декораторы задержек, health checks. |
 
 ### 🎙️ Этап 2: Streaming ASR и Диаризация
 | Документ | Описание |
 | :--- | :--- |
-| 🗣️ **[phase_2/step_1.md](phase_2/phase_2_step_1.md)** | Интеграция Yandex SpeechKit Streaming gRPC API, асинхронная оркестрация очередей. |
-| 👥 **[phase_2/step_2.md](phase_2/phase_2_step_2.md)** | Гибридная диаризация: Silero VAD + эвристика метаданных + логика смены говорящего (Turn-taking). |
+| 🗣️ **[phase_2/step_1.md](docs/phase_2/phase_2_step_1.md)** | Интеграция Yandex SpeechKit Streaming gRPC API, асинхронная оркестрация очередей. |
+| 👥 **[phase_2/step_2.md](docs/phase_2/phase_2_step_2.md)** | Гибридная диаризация: Silero VAD + эвристика метаданных + логика смены говорящего (Turn-taking). |
 
 ### 🧠 Этап 3: Контекстный анализ и RAG
 | Документ | Описание |
 | :--- | :--- |
-| 🌌 **[phase_3/step_1.md](phase_3/phase_3_step_1.md)** | Развертывание Qdrant, Ingestion Pipeline, lazy-loading эмбеддингов (`multilingual-e5-large`). |
-| 🏷️ **[phase_3/step_2.md](phase_3/phase_3_step_2.md)** | Гибридный NER: высокоскоростные Regex + легковесная ML-модель (`asyncio.to_thread`). |
-| 🎯 **[phase_3/step_3.md](phase_3/phase_3_step_3.md)** | Intent Classification: Zero-shot классификация (`mDeBERTa-v3`) с эвристическим фолбэком. |
-| 🏢 **[phase_3/step_4.md](phase_3/phase_3_step_4.md)** | Интеграция с Битрикс24: асинхронный клиент, Circuit Breaker (`pybreaker`), обогащение контекста. |
-| 🔍 **[phase_3/step_5.md](phase_3/phase_3_step_5.md)** | Hybrid Search: реализация Dense + Sparse (BM25) поиска с RRF-слиянием в Qdrant. |
-| 📈 **[phase_3/step_6.md](phase_3/phase_3_step_6.md)** | Reranking: внедрение Cross-Encoder (`MiniLM-L12-v2`) для максимальной точности топ-выдачи. |
-| 🤖 **[phase_3/step_7.md](phase_3/phase_3_step_7.md)** | LLM Summarization: строгий промптинг YandexGPT, жесткие таймауты и Graceful Degradation. |
-| ⚡ **[phase_3/step_8.md](phase_3/phase_3_step_8.md)** | Оптимизация: Гибридное семантическое кэширование (Exact Hash + Cosine Similarity) для снижения задержки до ~5 мс. |
+| 🌌 **[phase_3/step_1.md](docs/phase_3/phase_3_step_1.md)** | Развертывание Qdrant, Ingestion Pipeline, lazy-loading эмбеддингов (`multilingual-e5-large`). |
+| 🏷️ **[phase_3/step_2.md](docs/phase_3/phase_3_step_2.md)** | Гибридный NER: высокоскоростные Regex + легковесная ML-модель (`asyncio.to_thread`). |
+| 🎯 **[phase_3/step_3.md](docs/phase_3/phase_3_step_3.md)** | Intent Classification: Zero-shot классификация (`mDeBERTa-v3`) с эвристическим фолбэком. |
+| 🏢 **[phase_3/step_4.md](docs/phase_3/phase_3_step_4.md)** | Интеграция с Битрикс24: асинхронный клиент, Circuit Breaker (`pybreaker`), обогащение контекста. |
+| 🔍 **[phase_3/step_5.md](docs/phase_3/phase_3_step_5.md)** | Hybrid Search: реализация Dense + Sparse (BM25) поиска с RRF-слиянием в Qdrant. |
+| 📈 **[phase_3/step_6.md](docs/phase_3/phase_3_step_6.md)** | Reranking: внедрение Cross-Encoder (`MiniLM-L12-v2`) для максимальной точности топ-выдачи. |
+| 🤖 **[phase_3/step_7.md](docs/phase_3/phase_3_step_7.md)** | LLM Summarization: строгий промптинг YandexGPT, жесткие таймауты и Graceful Degradation. |
+| ⚡ **[phase_3/step_8.md](docs/phase_3/phase_3_step_8.md)** | Оптимизация: Гибридное семантическое кэширование (Exact Hash + Cosine Similarity) для снижения задержки до ~5 мс. |
 
 ### 🖥️ Этап 4: UI и доставка подсказок
 | Документ | Описание |
 | :--- | :--- |
-| 💻 **[phase_4/steps.md](phase_4/phase_4_steps.md)** | React Web Component (Shadow DOM), устойчивый WebSocket-клиент с Exponential Backoff, цветовая индикация уверенности, Drag-and-Drop, интеграция фидбека. |
+| 💻 **[phase_4/steps.md](docs/phase_4/phase_4_steps.md)** | React Web Component (Shadow DOM), устойчивый WebSocket-клиент с Exponential Backoff, цветовая индикация уверенности, Drag-and-Drop, интеграция фидбека. |
 
 ### 🔄 Этап 5: Feedback Loop и дообучение
 | Документ | Описание |
 | :--- | :--- |
-| 📝 **[phase_5/steps_1_2_3.md](phase_5/phase_5_steps_1_2_3.md)** | Сбор фидбека (REST API), автоматический Root Cause Analysis через LLM, Webhook-синхронизация базы знаний. |
-| 🧬 **[phase_5/steps_4_5.md](phase_5/phase_5_steps_4_5.md)** | Fine-tuning Reranker (скрипты экспорта датасета и обучения), дашборд для методистов (Superset/Grafana). |
+| 📝 **[phase_5/steps_1_2_3.md](docs/phase_5/phase_5_steps_1_2_3.md)** | Сбор фидбека (REST API), автоматический Root Cause Analysis через LLM, Webhook-синхронизация базы знаний. |
+| 🧬 **[phase_5/steps_4_5.md](docs/phase_5/phase_5_steps_4_5.md)** | Fine-tuning Reranker (скрипты экспорта датасета и обучения), дашборд для методистов (Superset/Grafana). |
 
 ### 🚀 Этап 6: Production Hardening и Масштабирование
 | Документ | Описание |
 | :--- | :--- |
-| 🛡️ **[phase_6/steps_1_2_3.md](phase_6/phase_6_steps_1_2_3.md)** | Нагрузочное тестирование (Locust WebSocket), Graceful Degradation (fallbacks), Multi-stage Dockerfile, K8s Deployment с Graceful Shutdown. |
-| 📡 **[phase_6/steps_4_5.md](phase_6/phase_6_steps_4_5.md)** | OpenTelemetry Tracing, Prometheus Alerting Rules, стратегия безопасного запуска (Shadow Mode → Canary → Full Rollout) через Feature Flags. |
+| 🛡️ **[phase_6/steps_1_2_3.md](docs/phase_6/phase_6_steps_1_2_3.md)** | Нагрузочное тестирование (Locust WebSocket), Graceful Degradation (fallbacks), Multi-stage Dockerfile, K8s Deployment с Graceful Shutdown. |
+| 📡 **[phase_6/steps_4_5.md](docs/phase_6/phase_6_steps_4_5.md)** | OpenTelemetry Tracing, Prometheus Alerting Rules, стратегия безопасного запуска (Shadow Mode → Canary → Full Rollout) через Feature Flags. |
 
 ---
 

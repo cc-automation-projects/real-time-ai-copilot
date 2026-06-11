@@ -1,0 +1,67 @@
+[tool.poetry]
+name = "ai_copilot"
+version = "0.1.0"
+description = "Real-time AI Copilot for Contact Center"
+authors = ["Your Team <dev@company.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.13"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.32.0"}
+websockets = "^13.0"
+pydantic = {extras = ["email"], version = "^2.9.0"}
+pydantic-settings = "^2.5.0"
+structlog = "^24.4.0"
+redis = {extras = ["hiredis"], version = "^5.1.0"}
+prometheus-client = "^0.21.0"
+tenacity = ">=8.1.0,<9.0.0"
+yandexcloud = "^0.394.0"
+grpcio = "^1.60.0"
+grpcio-tools = "^1.60.0"
+silero-vad = "^5.1.0"
+onnxruntime = "^1.17.0"
+torch = "^2.2.0"
+qdrant-client = "^1.9.0"
+sentence-transformers = "^3.0.0"
+langchain-text-splitters = "^0.2.0"
+tiktoken = "^0.7.0"
+transformers = "^4.40.0"
+httpx = "^0.27.0"
+pybreaker = "^1.0.2"
+fastembed = "^0.3.0"
+sqlalchemy = {extras = ["asyncio"], version = "^2.0.0"}
+asyncpg = "^0.30.0"
+aiosqlite = "^0.20.0"
+opentelemetry-api = "^1.25.0"
+opentelemetry-sdk = "^1.25.0"
+opentelemetry-instrumentation-fastapi = "^0.46b0"
+# opentelemetry-exporter-otlp requires protobuf >=5 which conflicts with yandexcloud (protobuf <5)
+# Uncomment when deploying with an OTLP collector (Jaeger/Zipkin):
+# opentelemetry-exporter-otlp = "^1.25.0"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.6.0"
+mypy = "^1.11.0"
+pytest = "^8.3.0"
+pytest-asyncio = "^0.24.0"
+pre-commit = "^3.8.0"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

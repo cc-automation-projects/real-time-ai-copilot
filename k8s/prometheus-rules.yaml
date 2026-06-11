@@ -1,0 +1,35 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ai-copilot-alerts
+  namespace: monitoring
+spec:
+  groups:
+  - name: ai-copilot.rules
+    rules:
+    - alert: HighRagLatency
+      expr: histogram_quantile(0.95, sum(rate(copilot_pipeline_stage_duration_seconds_bucket{stage="full_rag_pipeline"}[5m])) by (le)) > 1.5
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Высокая задержка RAG-пайплайна (P95 > 1.5s)"
+        description: "Система подсказок работает медленно. Проверьте нагрузку на YandexGPT или Qdrant."
+
+    - alert: HighAsrErrorRate
+      expr: sum(rate(copilot_asr_errors_total[5m])) / sum(rate(copilot_audio_chunks_received_total[5m])) > 0.05
+      for: 3m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Высокий уровень ошибок распознавания речи (ASR)"
+        description: "Более 5% запросов к ASR завершаются с ошибкой. Проверьте квоты Yandex Cloud или сеть."
+
+    - alert: BitrixCircuitBreakerOpen
+      expr: pybreaker_circuit_state{name="bitrix_breaker", state="open"} == 1
+      for: 1m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Circuit Breaker для Битрикс24 разомкнут"
+        description: "Copilot работает в режиме деградации без CRM-контекста. Проверьте доступность Битрикс24."

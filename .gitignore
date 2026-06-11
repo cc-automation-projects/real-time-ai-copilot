@@ -216,3 +216,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# OS trash
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Node / frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Generated docs HTML
+docs/html/
+
+# IDE
+.idea/
+.vscode/
+
+# Load test audio fixture
+tests/smoke/test_audio.wav
